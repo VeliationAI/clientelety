@@ -12,100 +12,127 @@
   <link rel="canonical" href="https://clientelety.com/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header" data-reveal>
-    <a class="brand" href="#top" aria-label="Clientelety home">Clientelety</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Clientelety home">
+      Clientelety<span class="brand-dot">.ai</span>
+    </a>
     <nav class="nav" aria-label="Primary">
       <a href="#services">Services</a>
       <a href="#approach">Approach</a>
-      <a href="#contact" class="nav-cta">Contact</a>
+      <a href="#contact" class="btn btn-nav">Get Started</a>
     </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <a href="#services">Services</a>
+    <a href="#approach">Approach</a>
+    <a href="#contact">Get Started</a>
+  </div>
 
   <main id="main">
     <section class="hero" id="top" aria-label="Introduction">
-      <div class="hero-media" aria-hidden="true">
-        <img
-          src="assets/hero.jpg"
-          alt=""
-          width="2400"
-          height="1600"
-          fetchpriority="high"
-        />
-        <div class="hero-scrim"></div>
-      </div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="brand-mark">Clientelety</p>
-        <h1>AI that earns its place in the business.</h1>
-        <p class="lede">Strategy, product solutions, and specialist staffing for teams ready to move from pilots to production.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#contact">Start a conversation</a>
-          <a class="btn btn-ghost" href="#services">See what we offer</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-intro" data-reveal>
-      <p class="band-kicker">What we do</p>
-      <h2>One partner across strategy, build, and talent.</h2>
-      <p class="band-body">Clientelety sits at the intersection of advisory and delivery — helping organizations choose the right bets, ship durable AI systems, and staff the people who keep them running.</p>
-    </section>
-
-    <section class="services" id="services" aria-labelledby="services-heading">
-      <div class="section-head" data-reveal>
-        <p class="band-kicker">Services</p>
-        <h2 id="services-heading">Built for how AI work actually gets done.</h2>
+        <p class="brand-hero">Clientelety</p>
+        <h1>
+          Built to deliver on the
+          <span class="accent-box">AI Strategy + Delivery Stack</span>
+        </h1>
+        <p class="lede">
+          Clientelety helps enterprises modernize with AI — from strategy and product solutions to specialist staffing. We turn complexity into scalable outcomes.
+        </p>
+        <a class="btn btn-primary" href="#contact">Get Started <span aria-hidden="true">→</span></a>
       </div>
 
-      <ol class="service-list">
-        <li class="service" data-reveal>
-          <span class="service-index">01</span>
-          <div>
-            <h3>AI Strategy</h3>
-            <p>Opportunity mapping, use-case prioritization, operating models, and roadmaps that tie model spend to measurable business outcomes.</p>
-          </div>
+      <ol class="journey" aria-label="How we work">
+        <li>
+          <span class="journey-step">01</span>
+          <strong>Identify the opportunity</strong>
+          <span>Prioritize use cases that move revenue, cost, or risk.</span>
         </li>
-        <li class="service" data-reveal>
-          <span class="service-index">02</span>
-          <div>
-            <h3>AI Consulting</h3>
-            <p>Architecture reviews, governance, evaluation frameworks, and hands-on guidance so pilots graduate into reliable production systems.</p>
-          </div>
+        <li>
+          <span class="journey-step">02</span>
+          <strong>Design &amp; build</strong>
+          <span>Ship durable AI systems, agents, and platforms.</span>
         </li>
-        <li class="service" data-reveal>
-          <span class="service-index">03</span>
-          <div>
-            <h3>Product Solutions</h3>
-            <p>Custom AI products and platforms — agents, retrieval systems, automation, and decision support — designed around your data and workflows.</p>
-          </div>
+        <li>
+          <span class="journey-step">03</span>
+          <strong>Scale into production</strong>
+          <span>Evaluation, governance, and operating models.</span>
         </li>
-        <li class="service" data-reveal>
-          <span class="service-index">04</span>
-          <div>
-            <h3>AI Staffing</h3>
-            <p>Specialist engineers, ML practitioners, and delivery leads embedded with your teams to accelerate build capacity without long ramp-up.</p>
-          </div>
+        <li>
+          <span class="journey-step">04</span>
+          <strong>Staff &amp; partner</strong>
+          <span>Embed specialists who keep delivery moving.</span>
         </li>
       </ol>
     </section>
 
-    <section class="approach" id="approach" aria-labelledby="approach-heading">
-      <div class="approach-visual" data-reveal aria-hidden="true">
-        <img
-          src="assets/approach.jpg"
-          alt=""
-          width="1600"
-          height="1200"
-          loading="lazy"
-        />
+    <section class="trust" aria-label="Focus areas">
+      <p class="trust-label">Focused on</p>
+      <ul class="trust-row">
+        <li>Enterprise AI</li>
+        <li>Agent Systems</li>
+        <li>ML Platforms</li>
+        <li>Data + Governance</li>
+        <li>Specialist Staffing</li>
+      </ul>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-heading">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Services</p>
+        <h2 id="services-heading">From strategy to staffing — one delivery partner.</h2>
+        <p class="section-copy">Advisory, build, and talent in one engagement model so your AI work does not stall between vendors.</p>
       </div>
-      <div class="approach-copy" data-reveal>
-        <p class="band-kicker">Approach</p>
+
+      <div class="service-grid">
+        <a class="service-tile" href="#contact" data-reveal>
+          <span class="tile-icon" aria-hidden="true">◎</span>
+          <h3>AI Strategy &amp; Advisory</h3>
+          <p>Roadmaps, operating models, and investment cases tied to measurable business outcomes.</p>
+        </a>
+        <a class="service-tile" href="#contact" data-reveal>
+          <span class="tile-icon" aria-hidden="true">⬡</span>
+          <h3>AI Consulting</h3>
+          <p>Architecture, evaluation frameworks, and production guidance that moves pilots into reliable systems.</p>
+        </a>
+        <a class="service-tile" href="#contact" data-reveal>
+          <span class="tile-icon" aria-hidden="true">▣</span>
+          <h3>Product Solutions</h3>
+          <p>Custom agents, retrieval systems, automation, and decision support built around your workflows.</p>
+        </a>
+        <a class="service-tile" href="#contact" data-reveal>
+          <span class="tile-icon" aria-hidden="true">⇄</span>
+          <h3>AI Staffing</h3>
+          <p>Specialist engineers and delivery leads embedded with your teams to accelerate capacity.</p>
+        </a>
+        <a class="service-tile" href="#contact" data-reveal>
+          <span class="tile-icon" aria-hidden="true">◈</span>
+          <h3>Generative AI</h3>
+          <p>LLM applications with grounding, oversight, and measurement — designed for real operations.</p>
+        </a>
+        <a class="service-tile" href="#contact" data-reveal>
+          <span class="tile-icon" aria-hidden="true">✶</span>
+          <h3>Training &amp; Enablement</h3>
+          <p>Upskill teams on modern AI delivery patterns so capability compounds inside the organization.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="approach" id="approach" aria-labelledby="approach-heading">
+      <div class="approach-panel" data-reveal>
+        <p class="eyebrow">Approach</p>
         <h2 id="approach-heading">Clarity first. Delivery next. Talent that sticks.</h2>
         <p>We start with the decision that matters — what to build, buy, or skip — then move quickly into working systems and the specialists who can own them.</p>
         <ul class="approach-points">
@@ -113,23 +140,27 @@
           <li>Production patterns: evaluation, monitoring, and human oversight</li>
           <li>Flexible engagement — advisory, build, or embedded staffing</li>
         </ul>
+        <a class="btn btn-primary" href="#contact">Book a conversation <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-heading" data-reveal>
-      <p class="band-kicker">Contact</p>
-      <h2 id="contact-heading">Tell us where AI needs to move next.</h2>
-      <p class="band-body">Share a short brief on your goals, timeline, and constraints. We will respond with a clear next step.</p>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="mailto:hello@clientelety.com">hello@clientelety.com</a>
-        <p class="contact-note">clientelety.com</p>
-      </div>
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-heading">Ready to move AI from pilot to production?</h2>
+      <p class="section-copy">Share a short brief on your goals, timeline, and constraints. We will respond with a clear next step.</p>
+      <a class="btn btn-primary" href="mailto:hello@clientelety.com">hello@clientelety.com <span aria-hidden="true">→</span></a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="#top">Clientelety</a>
-    <p>AI strategy, consulting, product solutions &amp; staffing.</p>
+    <div class="footer-top">
+      <a class="brand" href="#top">Clientelety<span class="brand-dot">.ai</span></a>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
     <p class="copyright">&copy; <span id="year"></span> Clientelety. All rights reserved.</p>
   </footer>
 
