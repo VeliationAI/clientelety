@@ -40,39 +40,51 @@
     <a href="#contact">Get Started</a>
   </div>
 
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+  </div>
+
   <main id="main">
     <section class="hero" id="top" aria-label="Introduction">
       <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-pixels" id="hero-pixels" aria-hidden="true"></div>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
+      <svg class="hero-lines" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+        <path class="draw-line" d="M80 420 C 260 280, 420 520, 600 360 S 980 220, 1120 340" />
+        <path class="draw-line draw-line-delay" d="M40 180 C 220 260, 380 80, 580 160 S 900 300, 1160 140" />
+      </svg>
       <div class="hero-copy">
-        <p class="brand-hero">Clientelety</p>
-        <h1>
+        <p class="brand-hero anim-item" style="--d:0s">Clientelety</p>
+        <h1 class="anim-item" style="--d:.08s">
           Built to deliver on the
           <span class="accent-box">AI Strategy + Delivery Stack</span>
         </h1>
-        <p class="lede">
+        <p class="lede anim-item" style="--d:.16s">
           Clientelety helps enterprises modernize with AI — from strategy and product solutions to specialist staffing. We turn complexity into scalable outcomes.
         </p>
-        <a class="btn btn-primary" href="#contact">Get Started <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary anim-item" style="--d:.24s" href="#contact">Get Started <span aria-hidden="true">→</span></a>
       </div>
 
       <ol class="journey" aria-label="How we work">
-        <li>
+        <li class="anim-item" style="--d:.32s">
           <span class="journey-step">01</span>
           <strong>Identify the opportunity</strong>
           <span>Prioritize use cases that move revenue, cost, or risk.</span>
         </li>
-        <li>
+        <li class="anim-item" style="--d:.4s">
           <span class="journey-step">02</span>
           <strong>Design &amp; build</strong>
           <span>Ship durable AI systems, agents, and platforms.</span>
         </li>
-        <li>
+        <li class="anim-item" style="--d:.48s">
           <span class="journey-step">03</span>
           <strong>Scale into production</strong>
           <span>Evaluation, governance, and operating models.</span>
         </li>
-        <li>
+        <li class="anim-item" style="--d:.56s">
           <span class="journey-step">04</span>
           <strong>Staff &amp; partner</strong>
           <span>Embed specialists who keep delivery moving.</span>

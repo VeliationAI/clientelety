@@ -2,6 +2,8 @@
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const menuBtn = document.querySelector(".menu-btn");
   const mobileNav = document.getElementById("mobile-nav");
 
@@ -24,7 +26,51 @@
     });
   }
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pixelField = document.getElementById("hero-pixels");
+  if (pixelField) {
+    const count = window.innerWidth < 720 ? 42 : 88;
+    const colors = [
+      ["rgba(96, 165, 250, 0.7)", "rgba(96, 165, 250, 0.35)"],
+      ["rgba(124, 92, 255, 0.7)", "rgba(124, 92, 255, 0.3)"],
+      ["rgba(76, 201, 240, 0.7)", "rgba(76, 201, 240, 0.28)"],
+      ["rgba(165, 180, 252, 0.55)", "rgba(165, 180, 252, 0.22)"],
+    ];
+
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < count; i += 1) {
+      const pixel = document.createElement("span");
+      pixel.className = "pixel";
+      const [color, glow] = colors[i % colors.length];
+      const size = 4 + Math.random() * 10;
+      pixel.style.setProperty("--size", `${size.toFixed(1)}px`);
+      pixel.style.setProperty("--color", color);
+      pixel.style.setProperty("--glow", glow);
+      pixel.style.setProperty("--op", (0.15 + Math.random() * 0.45).toFixed(2));
+      pixel.style.setProperty("--dur", `${(2.8 + Math.random() * 4.5).toFixed(2)}s`);
+      pixel.style.setProperty("--delay", `${(Math.random() * 4).toFixed(2)}s`);
+      pixel.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+      pixel.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+      frag.appendChild(pixel);
+    }
+    pixelField.appendChild(frag);
+
+    if (!reduceMotion) {
+      const hero = document.querySelector(".hero");
+      hero?.addEventListener("pointermove", (event) => {
+        const rect = hero.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 18;
+        const y = ((event.clientY - rect.top) / rect.height - 0.5) * 12;
+        pixelField.style.setProperty("--px", `${x.toFixed(1)}px`);
+        pixelField.style.setProperty("--py", `${y.toFixed(1)}px`);
+      });
+    }
+  }
+
+  document.querySelectorAll(".service-grid, .product-grid, .industry-grid").forEach((grid) => {
+    [...grid.children].forEach((child, i) => {
+      child.style.setProperty("--reveal-delay", `${Math.min(i * 0.06, 0.36)}s`);
+    });
+  });
 
   document.querySelectorAll("[data-carousel]").forEach((carousel) => {
     const slides = [...carousel.querySelectorAll("[data-carousel-slide]")];
@@ -78,7 +124,7 @@
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
   );
 
   nodes.forEach((node) => observer.observe(node));
